@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260722-03-297a220"}');</script>
+  <script src="/_sdk/e358eac22bd01364.telemetry_sdk.js" integrity="sha512-KPxp3rw4K8Nu9ceWJc3gyM7srgaZxiFWOVbyu260EYzzAqdz10mfo5xyXrCx+wEKtGo77JbtmwXvFLbwrGzwvw=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>NODE KIT MATH YEAR 6</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="></script>
+  <script src="/_sdk/47669dc8496955be.editing_sdk.js" integrity="sha512-SXgqvNdy3CX4R90Kr2d0cSNYZOv6KbcxTq/tprZCtYPHhvtgc5Aagp95xl8W/LNBFpixAlLGqjQW133qbh1QAg=="></script>
+  
+  <style>
+    :root{--ink:#13213d;--navy:#123c73;--blue:#176fcb;--yellow:#ffd34e;--coral:#ff7967}
+    *{box-sizing:border-box}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink)}
+    .app-shell{width:100%;min-height:calc(100 * min(var(--vh,1vh),1vh));overflow:hidden;background:linear-gradient(120deg,#e4f6ff,#fff6cc,#dffcf0,#ffe5e1);background-size:350% 350%;animation:sky 18s ease infinite}
+    @keyframes sky{0%,100%{background-position:0 45%}50%{background-position:100% 55%}}
+    .math-orb{position:absolute;border-radius:999px;filter:blur(1px);opacity:.42;animation:float 11s ease-in-out infinite}.orb-a{width:190px;height:190px;background:#ffd34e;left:-55px;top:230px}.orb-b{width:240px;height:240px;background:#57d8c0;right:-85px;top:520px;animation-delay:-4s}.orb-c{width:150px;height:150px;background:#ff8e7f;right:17%;top:80px;animation-delay:-7s}
+    @keyframes float{50%{transform:translateY(-35px) translateX(20px) scale(1.08)}}
+    .title-font{font-family:Fraunces,serif}#fwCanvas{pointer-events:none;z-index:99;position:fixed;top:0;left:0;width:100vw;height:100vh}
+    
+    .card{box-shadow:0 20px 55px rgba(24,69,117,.15)}.topic-btn{transition:.2s ease}     .topic-btn:hover{transform:translateY(-3px);box-shadow:0 12px 22px rgba(20,65,114,.15)}.topic-btn.active{background:#123c73;color:#fff;border-color:#123c73}.topic-btn.active .num{background:#ffd34e;color:#17233a}
+    button:focus-visible,input:focus-visible{outline:3px solid #ffb300;outline-offset:3px}.feedback{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+    .modal{background:rgba(11,25,54,.64);backdrop-filter:blur(7px)}@media print{.no-print,.teacher-modal{display:none!important}.app-shell{background:#fff}.card{box-shadow:none!important}}
+    .math-num { font-family: "Fraunces", serif; font-style: italic; font-weight: 700; color: #123c73; padding: 0 2px; }
+  </style>
+  <script src="/_sdk/7831c9b82769a23f.resizing_sdk.js" type="text/javascript" integrity="sha512-8T/qhF3yB5dtqHof6yvY2492zFsme1nYV1+FuXfYvPz63uo2L30fnKiOabmH0Sl3qhplMLgxjytDR8IvycRwKQ=="></script>
+</head>
+
+<body data-template-id="__page-root" style="background: linear-gradient(120deg, rgb(228, 246, 255), rgb(255, 246, 204));">
+  <div class="app-shell relative">
+   <canvas id="fwCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+   <div class="math-orb orb-a"></div>
+   <div class="math-orb orb-b"></div>
+   <div class="math-orb orb-c"></div>
+   
+   <header data-template-id="hero-section" class="canva-banner relative overflow-hidden bg-gradient-to-r from-[#123c73] via-[#176fcb] to-[#00a899]" style="background: linear-gradient(90deg, rgb(18, 60, 115), rgb(23, 111, 203));">
+    <div class="w-full max-w-7xl mx-auto px-5 py-8 md:px-10 md:py-10 flex flex-col md:flex-row gap-8 items-center justify-between">
+     <div class="max-w-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <span data-template-id="hero-kicker" class="canva-tag inline-flex rounded-full px-3 py-1 text-xs font-bold tracking-wider" style="background: rgb(255, 211, 78); color: rgb(23, 35, 58); font-weight: 700; font-style: normal; font-size: 16px; letter-spacing: 0.08rem;">KSSR • DSKP ALIGNED</span>
+      </div>
+      <h1 data-template-id="hero-title" class="canva-text title-font font-bold leading-tight mt-3" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 32px; line-height: 1.05;">NODE KIT MATH YEAR 6</h1>
+      <p data-template-id="hero-subtitle" class="canva-text mt-3 max-w-xl leading-relaxed" style="color: rgb(228, 247, 255); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.5;">Practise thoughtfully, solve confidently and build your Year 6 mathematics mastery.</p>
+      
+      <div class="mt-5 flex flex-wrap gap-2"><span data-template-id="standard-tag" class="canva-tag rounded-lg px-3 py-1.5 text-sm font-bold" style="background: rgb(255, 255, 255); color: rgb(18, 60, 115); font-weight: 700; font-style: normal; font-size: 16px;">8 Topics • 10 Questions Each</span> <button id="teacherToggle" data-template-id="teacher-toggle" class="canva-button rounded-lg px-3 py-1.5 text-sm font-bold" type="button" style="background: rgb(216, 244, 230); color: rgb(22, 92, 66); font-weight: 700; font-style: normal; font-size: 16px;">Teacher dashboard</button> <button id="logoutButton" data-template-id="logout-button" class="canva-button hidden rounded-lg px-3 py-1.5 text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white" type="button" style="background: rgb(225, 29, 72); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Logout</button>
+      </div>
+     </div>
+    </div>
+   </header>
+
+   <main class="relative w-full max-w-7xl mx-auto px-5 py-7 md:px-10 md:py-10">
+    <!-- Welcome View -->
+    <section id="welcomeView" class="card max-w-2xl mx-auto rounded-[1.7rem] bg-white/95 p-6 md:p-8">
+     <p data-template-id="welcome-kicker" class="canva-text uppercase text-xs font-bold tracking-[.16em]" style="color: rgb(23, 111, 203); font-weight: 800; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">PUPIL START</p>
+     <h2 data-template-id="welcome-title" class="canva-text title-font font-bold mt-1" style="color: rgb(23, 35, 58); font-weight: 800; font-style: normal; font-size: 24px;">Ready for your maths quest?</h2>
+     <p data-template-id="welcome-copy" class="canva-text mt-2" style="color: rgb(75, 96, 125); font-weight: 400; font-style: normal; font-size: 16px;">Enter your details so your answers and marks can be recorded for your teacher.</p>
+     <form id="studentForm" class="mt-6 grid sm:grid-cols-2 gap-4">
+      <div><label data-template-id="name-label" class="canva-text block font-bold mb-2" for="studentName" style="color: rgb(23, 35, 58); font-weight: 700; font-style: normal; font-size: 16px;">Your name</label><input id="studentName" class="w-full rounded-xl border-2 border-sky-100 px-4 py-3" required="">
+      </div>
+      <div><label data-template-id="class-label" class="canva-text block font-bold mb-2" for="studentClass" style="color: rgb(23, 35, 58); font-weight: 700; font-style: normal; font-size: 16px;">Class</label><input id="studentClass" class="w-full rounded-xl border-2 border-sky-100 px-4 py-3" required="">
+      </div>
+      <div class="sm:col-span-2 flex justify-end"><button data-template-id="start-button" class="canva-button rounded-xl px-5 py-3 font-bold" type="submit" style="background: rgb(23, 111, 203); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Start practising</button>
+      </div>
+     </form>
+     <p id="welcomeError" class="hidden mt-3 text-sm font-bold text-rose-700" role="alert"></p>
+    </section>
+
+    <!-- Practice View -->
+    <section id="practiceView" class="hidden">
+     <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+      <div>
+       <p data-template-id="topic-eyebrow" class="canva-text uppercase text-xs font-bold tracking-[.16em]" style="color: rgb(23, 111, 203); font-weight: 800; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">YOUR LEARNING ROUTE</p>
+       <h2 data-template-id="topics-title" class="canva-text title-font font-bold mt-1" style="color: rgb(23, 35, 58); font-weight: 800; font-style: normal; font-size: 24px;">Choose a Year 6 topic</h2>
+      </div>
+      <p data-template-id="lock-note" class="canva-text text-sm max-w-md" style="color: rgb(75, 96, 125); font-weight: 400; font-style: normal; font-size: 14px;">Each topic now includes 10 KSSR-aligned questions, from core skills to HOTS.</p>
+     </div>
+     <nav aria-label="Year 6 mathematics topics" id="topicNav" class="grid grid-cols-2 md:grid-cols-4 gap-3"></nav>
+     <section class="grid lg:grid-cols-[1fr_.32fr] gap-6 mt-7">
+      
+      <article class="card rounded-[1.7rem] bg-white/95 p-6 md:p-8">
+       <div class="flex justify-between gap-3">
+        <div>
+         <p id="topicName" class="text-blue-700 text-xs font-bold uppercase tracking-[.15em]"></p>
+         <h2 id="practiceTitle" class="title-font text-2xl font-bold mt-1"></h2>
+        </div><span id="questionCount" class="h-fit rounded-full bg-yellow-100 px-3 py-1.5 text-sm font-bold text-yellow-900"></span>
+       </div>
+       <div class="mt-7 rounded-2xl border border-sky-100 bg-sky-50 p-5 md:p-6">
+        <p id="questionText" class="text-xl md:text-2xl font-semibold leading-relaxed"></p>
+       </div>
+       
+       <form id="answerForm" class="mt-6">
+        
+        <!-- Upload Gambar Langkah Pengiraan (with capture environment) -->
+        <div class="mb-5 p-4 rounded-xl border-2 border-dashed border-sky-200 bg-sky-50/50 hover:bg-sky-50 transition">
+          <label class="block font-bold mb-2 text-sm" style="color: rgb(23, 35, 58);">Muat naik langkah pengiraan (Pilihan)</label>
+          <input type="file" id="stepUpload" accept="image/*" capture="environment" class="w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-blue-100 file:text-blue-800 hover:file:bg-blue-200 cursor-pointer">
+          <img id="stepPreview" class="hidden mt-3 max-h-40 rounded-lg border border-slate-200 object-contain shadow-sm" alt="Preview langkah pengiraan">
+        </div>
+
+        <label data-template-id="answer-label" class="canva-text block font-bold mb-2" for="answerInput" style="color: rgb(23, 35, 58); font-weight: 700; font-style: normal; font-size: 16px;">Your answer</label>
+        <div class="flex flex-col sm:flex-row gap-3"><input id="answerInput" class="w-full rounded-xl border-2 border-sky-100 px-4 py-3 text-lg font-semibold" autocomplete="off" required=""><button data-template-id="check-button" class="canva-button rounded-xl px-5 py-3 font-bold" type="submit" style="background: rgb(23, 111, 203); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Check answer</button>
+        </div>
+       </form>
+       
+       <div class="flex flex-wrap justify-between items-center gap-3 mt-4 border-t border-slate-100 pt-4">
+        <button id="prevButton" data-template-id="prev-button" class="canva-button rounded-full px-5 py-2.5 text-sm font-bold bg-[#e2e8f0] hover:bg-[#cbd5e1] text-[#334155] transition flex items-center justify-center" type="button" style="background: rgb(226, 232, 240); color: rgb(51, 65, 85); font-weight: 700; font-style: normal; font-size: 16px;">Soalan Sebelumnya</button>
+        <div class="flex gap-2">
+         <button id="hintButton" data-template-id="hint-button" class="canva-button rounded-full px-5 py-2.5 text-sm font-bold bg-[#fef3c7] hover:bg-[#fde68a] text-[#78350f] transition flex items-center justify-center" type="button" style="background: rgb(254, 243, 199); color: rgb(120, 53, 15); font-weight: 700; font-style: normal; font-size: 16px;">Lihat petunjuk</button> <button id="skipButton" data-template-id="skip-button" class="canva-button rounded-full px-5 py-2.5 text-sm font-bold bg-[#10b981] hover:bg-[#059669] text-white transition flex items-center justify-center" type="button" style="background: rgb(16, 185, 129); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Soalan seterusnya</button>
+        </div>
+       </div>
+       <div id="feedbackArea" class="hidden mt-5 rounded-2xl p-4" role="status" aria-live="polite">
+        <p id="feedbackTitle" class="font-extrabold"></p>
+        <p id="feedbackText" class="text-sm mt-1"></p>
+       </div>
+      </article>
+      
+      <aside class="space-y-5">
+       <section data-template-id="progress-panel" class="canva-panel card rounded-[1.5rem] p-5" style="background: rgb(223, 245, 255);">
+        <h2 data-template-id="progress-title" class="canva-text font-extrabold" style="color: rgb(18, 60, 115); font-weight: 800; font-style: normal; font-size: 24px;">Quest progress</h2>
+        <p id="scoreText" class="mt-2 font-bold"></p>
+        <div class="mt-4 h-3 rounded-full bg-white overflow-hidden">
+         <div id="masteryBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 to-teal-400 transition-all"></div>
+        </div>
+        <p data-template-id="progress-copy" class="canva-text text-sm mt-3" style="color: rgb(63, 93, 130); font-weight: 400; font-style: normal; font-size: 14px;">Core questions earn 1 mark, Challenges earn 2 marks and HOTS questions earn 4 marks.</p>
+       </section>
+       <section data-template-id="project-panel" class="canva-panel card rounded-[1.5rem] p-5" style="background: rgb(255, 243, 196);">
+        <h2 data-template-id="project-title" class="canva-text font-extrabold" style="color: rgb(118, 83, 0); font-weight: 800; font-style: normal; font-size: 24px;">Try It Out • Let's Explore</h2>
+        <p id="projectText" class="mt-3 text-sm leading-relaxed"></p>
+       </section>
+      </aside>
+     </section>
+    </section>
+
+    <section id="teacherView" class="hidden">
+     <div class="flex flex-wrap justify-between gap-4 items-end mb-6">
+      <div>
+       <p data-template-id="teacher-kicker" class="canva-text uppercase text-xs font-bold tracking-[.16em]" style="color: rgb(23, 111, 203); font-weight: 800; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">TEACHER DASHBOARD</p>
+       <h2 data-template-id="teacher-title" class="canva-text title-font font-bold mt-1" style="color: rgb(23, 35, 58); font-weight: 800; font-style: normal; font-size: 24px;">Classroom attempt review</h2>
+       <p data-template-id="teacher-copy" class="canva-text mt-2" style="color: rgb(75, 96, 125); font-weight: 400; font-style: normal; font-size: 16px;">Review saved pupil submissions, inspect answers and print a quick classroom record.</p>
+      </div>
+      <div class="flex gap-2 no-print"><button id="returnPractice" data-template-id="return-button" class="canva-button rounded-xl px-4 py-3 font-bold" type="button" style="background: rgb(231, 238, 247); color: rgb(18, 60, 115); font-weight: 700; font-style: normal; font-size: 16px;">Return to practice</button><button id="printButton" data-template-id="print-button" class="canva-button rounded-xl px-4 py-3 font-bold" type="button" style="background: rgb(18, 60, 115); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Print report</button>
+      </div>
+     </div>
+     
+     <div class="grid sm:grid-cols-3 gap-4 mb-6">
+      <section data-template-id="teacher-stat-card" class="canva-card card rounded-2xl p-5" style="background: rgb(255, 255, 255);">
+       <p data-template-id="attempts-label" class="canva-text text-sm font-bold" style="color: rgb(75, 96, 125); font-weight: 700; font-style: normal; font-size: 16px;">Saved attempts</p>
+       <p id="attemptCount" class="text-3xl font-extrabold mt-2"></p>
+      </section>
+      <section data-template-id="teacher-stat-card" class="canva-card card rounded-2xl p-5" style="background: rgb(255, 255, 255);">
+       <p data-template-id="correct-label" class="canva-text text-sm font-bold" style="color: rgb(75, 96, 125); font-weight: 700; font-style: normal; font-size: 16px;">Correct attempts</p>
+       <p id="correctCount" class="text-3xl font-extrabold mt-2"></p>
+      </section>
+      <section data-template-id="teacher-stat-card" class="canva-card card rounded-2xl p-5" style="background: rgb(255, 255, 255);">
+       <p data-template-id="marks-label" class="canva-text text-sm font-bold" style="color: rgb(75, 96, 125); font-weight: 700; font-style: normal; font-size: 16px;">Marks awarded</p>
+       <p id="totalMarks" class="text-3xl font-extrabold mt-2"></p>
+      </section>
+     </div>
+     
+     <section class="card rounded-[1.5rem] bg-white overflow-hidden">
+      <div class="p-5 border-b border-sky-100">
+       <h3 data-template-id="attempts-title" class="canva-text font-extrabold text-xl text-blue-900" style="color: rgb(18, 60, 115); font-weight: 800; font-style: normal; font-size: 19px;">REKOD PRESTASI MURID</h3>
+       <p class="text-sm text-slate-500 mt-1">Setiap murid mempunyai ikon mata untuk menyemak jawapan yang telah dihantar.</p>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full text-left">
+        <thead class="bg-sky-50">
+         <tr class="text-xs font-bold text-slate-400 uppercase tracking-wider">
+          <th class="p-4">MURID</th>
+          <th class="p-4">KELAS</th>
+          <th class="p-4 text-center">PERCUBAAN</th>
+          <th class="p-4 text-center">BETUL</th>
+          <th class="p-4 text-center">PROGRESS / TINDAKAN</th>
+         </tr>
+        </thead>
+        <tbody id="attemptList"></tbody>
+       </table>
+      </div>
+      <p id="emptyAttempts" data-template-id="empty-attempts" class="canva-text hidden p-8 text-center" style="color: rgb(97, 113, 139); font-weight: 400; font-style: italic; font-size: 16px;">No submissions have been recorded yet.</p>
+     </section>
+     
+     <section class="card mt-6 rounded-[1.5rem] bg-white p-6">
+      <h3 data-template-id="questions-title" class="canva-text font-extrabold" style="color: rgb(18, 60, 115); font-weight: 800; font-style: normal; font-size: 19px;">All 80 practice questions</h3>
+      <div id="questionBank" class="mt-4 grid md:grid-cols-2 gap-3"></div>
+     </section>
+    </section>
+   </main>
+
+   <div id="pupilDetailModal" class="modal hidden fixed inset-0 z-50 items-center justify-center p-5 overflow-y-auto">
+    <div class="card w-full max-w-md rounded-[1.7rem] bg-white p-7 my-auto">
+     <div class="flex justify-between items-start gap-3">
+      <div class="flex items-center gap-3 text-blue-800"><i data-lucide="eye" class="text-blue-600"></i>
+       <h2 class="title-font font-bold text-xl">Maklumat Jawapan Murid</h2>
+      </div><button id="closePupilModal" class="text-slate-400 hover:text-slate-600" type="button"><i data-lucide="x"></i></button>
+     </div>
+     <div class="mt-6 space-y-4">
+      <div><span class="text-xs uppercase font-bold tracking-wider text-slate-400">Nama Murid</span>
+       <p id="modalStudentName" class="font-bold text-lg text-slate-800"></p>
+      </div>
+      <div><span class="text-xs uppercase font-bold tracking-wider text-slate-400">Kelas</span>
+       <p id="modalStudentClass" class="font-medium text-slate-700"></p>
+      </div>
+      <hr class="border-slate-100">
+      <div><span class="text-xs uppercase font-bold tracking-wider text-slate-400">Topik</span>
+       <p id="modalTopicName" class="font-semibold text-slate-700"></p>
+      </div>
+      <div><span class="text-xs uppercase font-bold tracking-wider text-slate-400">Soalan</span>
+       <p id="modalQuestionText" class="text-slate-700 italic bg-sky-50 p-3 rounded-lg mt-1"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+       <div><span class="text-xs uppercase font-bold tracking-wider text-slate-400">Jawapan Dihantar</span>
+        <p id="modalAnswerGiven" class="font-bold text-slate-800 mt-1"></p>
+       </div>
+       <div><span class="text-xs uppercase font-bold tracking-wider text-slate-400">Keputusan</span>
+        <p id="modalResultBadge" class="mt-1 font-bold"></p>
+       </div>
+      </div>
+      
+      <!-- Paparan Gambar Langkah Pengiraan -->
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <span class="text-xs uppercase font-bold tracking-wider text-slate-400">Langkah Pengiraan</span>
+        <img id="modalStepImage" class="mt-2 w-full max-h-64 object-contain rounded-lg border border-slate-200 hidden bg-slate-50" alt="Langkah pengiraan murid">
+        <p id="modalNoImage" class="text-sm text-slate-500 italic mt-1 hidden">Tiada gambar langkah pengiraan dimuat naik.</p>
+      </div>
+
+      <div><span class="text-xs uppercase font-bold tracking-wider text-slate-400">Markah Diperoleh</span>
+       <p id="modalMarksEarned" class="font-extrabold text-blue-800 text-lg"></p>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <div id="teacherModal" class="teacher-modal modal hidden fixed inset-0 z-50 items-center justify-center p-5">
+    <form id="teacherForm" class="card w-full max-w-md rounded-[1.7rem] bg-white p-7">
+     <div class="flex items-center gap-3 text-blue-800"><i data-lucide="shield-check"></i>
+      <h2 data-template-id="teacher-access-title" class="canva-text title-font font-bold" style="color: rgb(18, 60, 115); font-weight: 800; font-style: normal; font-size: 24px;">Teacher access</h2>
+     </div>
+     <p data-template-id="teacher-access-copy" class="canva-text mt-3 text-sm leading-relaxed" style="color: rgb(75, 96, 125); font-weight: 400; font-style: normal; font-size: 16px;">Enter the classroom teacher access code to view pupil submissions and performance records.</p><label data-template-id="teacher-code-label" class="canva-text block font-bold mt-5 mb-2" for="teacherCode" style="color: rgb(23, 35, 58); font-weight: 700; font-style: normal; font-size: 16px;">Teacher access code</label> <input id="teacherCode" class="w-full rounded-xl border-2 border-sky-100 px-4 py-3" inputmode="text" autocomplete="off" required="">
+     <p id="teacherError" class="hidden text-rose-700 text-sm font-bold mt-3" role="alert"></p>
+     <div class="flex justify-end gap-2 mt-5"><button id="teacherCancel" data-template-id="teacher-cancel-button" class="canva-button rounded-xl px-4 py-3 font-bold" type="button" style="background: rgb(231, 238, 247); color: rgb(18, 60, 115); font-weight: 700; font-style: normal; font-size: 16px;">Cancel</button><button data-template-id="teacher-submit-button" class="canva-button rounded-xl px-4 py-3 font-bold" type="submit" style="background: rgb(23, 111, 203); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Open dashboard</button>
+     </div>
+    </form>
+   </div>
+  </div>
+
+  <script>
+// Prevent TypeError if window.dataSdk is missing (useful for local Notepad testing)
+if (typeof window.dataSdk === 'undefined') {
+  window.dataSdk = {
+    init: async function({ onDataChanged }) {
+      this.onDataChanged = onDataChanged;
+      if (typeof this.onDataChanged === 'function') this.onDataChanged([]);
+      return { isOk: true };
+    },
+    create: async function(data) {
+      const newRecord = { __backendId: Date.now().toString() + Math.random(), ...data };
+      records.push(newRecord);
+      if (typeof this.onDataChanged === 'function') this.onDataChanged(records);
+      return { isOk: true };
+    },
+    delete: async function(recordToDelete) {
+      records = records.filter(r => r.__backendId !== recordToDelete.__backendId);
+      if (typeof this.onDataChanged === 'function') this.onDataChanged(records);
+      return { isOk: true };
+    }
+  };
+}
+
+const q=(text,answer,help,level="Core")=>({text,answers:[].concat(answer).map(String),help,level});
+const topics=[
+{name:"Whole Numbers and Basic Operations",project:"Create a number pattern that increases by 125,000. Explain its rule.",questions:[q("Write 3,405,020 in words.","three million four hundred and five thousand twenty","Read each place value."),q("What is 0.7 million as a whole number?","700000","One million × 0.7."),q("Calculate 4,250,000 + 750,000.","5000000","Add the millions."),q("Calculate 6,000,000 ÷ 8.","750000","Divide 6 million by 8."),q("Continue: 125,000, 250,000, 375,000, __.","500000","Add 125,000."),q("Is 47 prime or composite?","prime","Check its factors.","Challenge"),q("Classify 91: prime or composite?","composite","91 = 7 × 13.","Challenge"),q("Calculate (4,250,000 + 750,000) ÷ 5.","1000000","Add inside brackets first.","Challenge"),q("A school has 48 rows of 125 seats. How many seats?","6000","Multiply 48 × 125.","HOTS"),q("A number is 3.25 million. Write it as a whole number.","3250000","Multiply 3.25 by one million.","HOTS")]},
+{name:"Fractions, Decimals and Percentages",project:"Show one survey result as a fraction, decimal and percentage.",questions:[q("Calculate 3/4 ÷ 1/2.","1.5","Multiply by the reciprocal."),q("Calculate 2/3 ÷ 1/3.","2","How many thirds are in two thirds?"),q("Calculate 1.2 × 0.5.","0.6","Half of 1.2."),q("Calculate 4.8 ÷ 0.6.","8","Multiply both numbers by 10."),q("Convert 1.35 to a percentage.","135%","Multiply by 100."),q("Convert 250% to a decimal.","2.5","Divide by 100.","Challenge"),q("Find 25% of 360.","90","25% is one quarter.","Challenge"),q("Find 150% of 80.","120","150% = 1.5.","Challenge"),q("Calculate 35% + 18%.","53%","Add the percentages.","HOTS"),q("A RM200 bag has a 15% discount. Find the discount.","30","Find 15% of 200.","HOTS")]},
+{name:"Money",project:"Plan a mini stall with cost price, selling price and expected profit.",questions:[q("A bag costs RM48 and sells for RM60. Find the profit.","12","Selling price − cost price."),q("A toy costs RM80 and sells for RM70. Find the loss.","10","Cost price − selling price."),q("Find 20% discount on RM150.","30","20% is one fifth."),q("RM120 has a 10% rebate. Find the rebate.","12","Find one tenth."),q("A bill is RM100 before 6% service tax. Find the tax.","6","Find 6% of 100."),q("Find total for RM120 plus 6% service tax.","127.2","Find tax, then add.","Challenge"),q("A RM90 voucher reduces a bill by RM15. Find amount paid.","75","Subtract voucher value.","Challenge"),q("RM500 earns 4% simple interest. Find interest.","20","Find 4% of 500.","Challenge"),q("Cost price RM75, profit RM18. Find selling price.","93","Add profit to cost.","HOTS"),q("An item at RM240 gets 25% discount. Find sale price.","180","Find discount then subtract.","HOTS")]},
+{name:"Time",project:"Make a world-time table for Kuala Lumpur, Tokyo and London.",questions:[q("Kuala Lumpur is UTC+8 and Tokyo UTC+9. Find difference in hours.","1","Compare UTC values."),q("Kuala Lumpur is UTC+8 and London UTC+0. Find difference.","8","London is 8 hours behind."),q("It is 15:00 in Kuala Lumpur. What time in London?","07:00","Subtract 8 hours."),q("It is 09:00 in London. What time in Kuala Lumpur?","17:00","Add 8 hours."),q("It is 20:00 in Kuala Lumpur. What time in Tokyo?","21:00","Tokyo is 1 hour ahead."),q("A flight leaves KL at 23:00 and takes 7 hours. Arrival?","06:00","Move past midnight.","Challenge"),q("It is 06:30 in Tokyo. What time in KL?","05:30","KL is 1 hour behind.","Challenge"),q("A meeting is 14:00 in London. What time in KL?","22:00","Add 8 hours.","Challenge"),q("KL 22:00 Monday; what day/time in New York UTC-5?","09:00 monday","New York is 13 hours behind.","HOTS"),q("Tokyo 01:00 Tuesday; what day/time in London?","16:00 monday","Tokyo is 9 hours ahead.","HOTS")]},
+{name:"Measurement",project:"Estimate how many bottles fill a 5-litre container.",questions:[q("Convert 2 kg to grams.","2000","1 kg = 1000 g."),q("Convert 2.4 m to cm.","240","1 m = 100 cm."),q("Convert 3500 mL to L.","3.5","1000 mL = 1 L."),q("Five bottles hold 600 mL each. Total in L?","3","Find total mL then convert."),q("Convert 1.75 kg to g.","1750","Multiply by 1000."),q("A 2 m ribbon is cut into 4 equal pieces. Each in cm?","50","Convert then divide.","Challenge"),q("3 kg 250 g plus 750 g = how many kg?","4","250 g + 750 g = 1 kg.","Challenge"),q("A jug holds 1.5 L. How many mL?","1500","Multiply by 1000.","Challenge"),q("8 bottles of 750 mL fill how many L?","6","Find total mL then convert.","HOTS"),q("A 5 kg bag is shared equally among 8 pupils. Each gets how many g?","625","Convert to grams then divide.","HOTS")]},
+{name:"Space",project:"Draw a circle with radius 4 cm. Label its centre, radius and diameter.",questions:[q("A circle has radius 6 cm. Find diameter.","12","Diameter is twice radius."),q("A circle has diameter 18 cm. Find radius.","9","Radius is half diameter."),q("Interior angle of an equilateral triangle?","60","Angles total 180°."),q("Total interior angles of a pentagon?","540","180 × (5 − 2)."),q("Interior angle of a regular square?","90","A square has four equal angles."),q("Total interior angles of a hexagon?","720","180 × (6 − 2).","Challenge"),q("How many sides has an octagon?","8","Think octo.","Challenge"),q("A regular pentagon has total 540°. Each interior angle?","108","Divide by 5.","Challenge"),q("A circle has radius 4.5 cm. Find diameter.","9","Double the radius.","HOTS"),q("A regular hexagon has equal angles. Find each angle.","120","720 ÷ 6.","HOTS")]},
+{name:"Coordinates, Ratio and Proportion",project:"Draw a classroom map using coordinates and a scale.",questions:[q("Simplify 12 : 18.","2:3","Divide both by 6."),q("Simplify 15 : 20.","3:4","Divide both by 5."),q("A(2,3), B(7,3): horizontal distance?","5","Subtract x-coordinates."),q("A(4,2), B(4,8): vertical distance?","6","Subtract y-coordinates."),q("Ratio red:blue = 3:2. If red is 12, blue is?","8","One part is 4."),q("Flour:sugar = 4:1. If flour is 300 g, sugar?","75","Find one part.","Challenge"),q("Ratio boys:girls = 5:4. Total parts?","9","Add ratio parts.","Challenge"),q("Scale 1 cm : 2 km. 6 cm represents?","12","Multiply 6 by 2.","Challenge"),q("Ratio pens:pencils = 2:3. If total is 25, pencils?","15","One part = 5.","HOTS"),q("A(1,5) to B(8,5), scale 1 unit=2 km. Distance?","14","7 units × 2.","HOTS")]},
+{name:"Data Handling and Likelihood",project:"Collect class travel data and create a pie chart.",questions:[q("A half-circle sector has angle?","180","A full circle is 360°."),q("A quarter-circle sector has angle?","90","Quarter of 360°."),q("A bag has 5 green and 5 yellow counters. Green is?","equally likely","Both colours have same number."),q("A bag has 9 red and 1 blue counter. Red is?","more likely","There are more red counters."),q("Rolling a 7 on a standard die is?","impossible","A die only has 1 to 6."),q("24 pupils: 12 walk. Pie chart angle?","180","Half of class.","Challenge"),q("24 pupils: 6 cycle. Pie chart angle?","90","One quarter of class.","Challenge"),q("A bag has 8 blue and 2 red counters. Red is?","less likely","There are fewer red counters.","Challenge"),q("Sun rising tomorrow is?","certain","It will happen.","HOTS"),q("40 pupils: 5 choose bus. Pie chart angle?","45","5/40 of 360°.","HOTS")]}
+];
+
+const el=id=>document.getElementById(id),norm=v=>String(v).toLowerCase().trim().replace(/[\s,]/g,"").replace("rm","").replace("°","");
+let student={name:"",class:""},topicIndex=0,questionIndex=0,answered=false,score=0,records=[];
+// Store student answers and image for each question
+// Key format: `${topicIndex}_${questionIndex}` -> { answerGiven: string, isCorrect: boolean, imageData: string }
+let answeredQuestionsMap = {};
+const marks=l=>l==="HOTS"?4:l==="Challenge"?2:1;
+let partyPopperAnimationId = null;
+let activeConfetti = [];
+
+function clearCelebrations() {
+  if (partyPopperAnimationId) {
+    cancelAnimationFrame(partyPopperAnimationId);
+    partyPopperAnimationId = null;
+  }
+  activeConfetti = [];
+  const canvas = el("fwCanvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function topicButtons(){el("topicNav").innerHTML=topics.map((t,i)=>`<button type="button" class="topic-btn ${i===0?"active":""} border border-sky-100 rounded-2xl bg-white/90 p-3 text-left" data-topic="${i}"><span class="num inline-flex w-7 h-7 items-center justify-center rounded-lg bg-sky-100 text-sm font-bold text-blue-900">${i+1}</span><span class="block mt-2 text-sm font-bold">${t.name}</span></button>`).join("");document.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>{topicIndex=+b.dataset.topic;questionIndex=0;document.querySelectorAll("[data-topic]").forEach(x=>x.classList.remove("active"));b.classList.add("active");clearCelebrations();renderQuestion()})}
+
+function renderQuestion(){
+  const t=topics[topicIndex],x=t.questions[questionIndex];
+  el("topicName").textContent=t.name;
+  el("practiceTitle").textContent=x.level==="HOTS"?"Think Smart":x.level==="Challenge"?"Challenge Zone":"Let's Practise";
+  el("questionCount").textContent=`Question ${questionIndex+1} / 10`;
+  el("questionText").textContent=x.text;
+  el("projectText").textContent=t.project;
+  el("feedbackArea").className="hidden mt-5 rounded-2xl p-4";
+  updateScore();
+
+  const fileInput = el("stepUpload");
+  const imgPreview = el("stepPreview");
+
+  const savedState = answeredQuestionsMap[`${topicIndex}_${questionIndex}`];
+  
+  if (savedState) {
+    answered = true;
+    el("answerInput").value = savedState.answerGiven;
+    el("answerInput").disabled = true;
+    
+    if (fileInput) {
+      fileInput.disabled = true;
+      fileInput.value = ""; // Clear file picker
+    }
+    
+    if (savedState.imageData && imgPreview) {
+      imgPreview.src = savedState.imageData;
+      imgPreview.classList.remove("hidden");
+    } else if (imgPreview) {
+      imgPreview.src = "";
+      imgPreview.classList.add("hidden");
+    }
+
+    if (savedState.isCorrect) {
+      feedback("Excellent!", `Correct — ${marks(x.level)} mark${marks(x.level)>1?"s":""} earned. (Completed)`, true);
+    } else {
+      feedback("Completed", `Your previous answer: "${savedState.answerGiven}". Hint: ${x.help}`, false);
+    }
+  } else {
+    answered = false;
+    el("answerInput").value = "";
+    el("answerInput").disabled = false;
+    
+    if (fileInput) {
+      fileInput.disabled = false;
+      fileInput.value = "";
+    }
+    if (imgPreview) {
+      imgPreview.src = "";
+      imgPreview.classList.add("hidden");
+    }
+    
+    el("answerInput").focus();
+  }
+}
+
+function updateScore(){el("scoreText").textContent=`${score} marks earned`;el("masteryBar").style.width=Math.min(100,score/160*100)+"%"}
+function feedback(title,text,good){const a=el("feedbackArea");a.className=`feedback mt-5 rounded-2xl p-4 ${good?"bg-emerald-50 border border-emerald-200":"bg-rose-50 border border-rose-200"}`;el("feedbackTitle").textContent=title;el("feedbackText").textContent=text}
+
+async function saveAttempt(correct,answer,item, imageData=""){
+  if(records.length>=999){
+    feedback("Record limit reached","Please ask a teacher to remove older submissions.",false);
+    return;
+  }
+  try {
+    const r=await window.dataSdk.create({
+      student_name:student.name,
+      student_class:student.class,
+      topic_index:topicIndex,
+      question_index:questionIndex,
+      answer_given:answer,
+      is_correct:correct,
+      marks_earned:correct?marks(item.level):0,
+      image_data: imageData, // Save base64 image data
+      timestamp:new Date().toISOString()
+    });
+    if(!r.isOk) feedback("Saved locally in this session","Your answer was checked but could not be saved to backend.",false);
+  } catch(e) {
+    console.warn("Save failed:", e);
+    feedback("Saved locally in this session","Your answer was recorded in your browser only.",false);
+  }
+}
+
+el("studentForm").onsubmit=e=>{e.preventDefault();student.name=el("studentName").value.trim();student.class=el("studentClass").value.trim();if(!student.name||!student.class){el("welcomeError").textContent="Please enter both your name and class.";el("welcomeError").classList.remove("hidden");return}el("welcomeView").classList.add("hidden");el("practiceView").classList.remove("hidden");el("logoutButton").classList.remove("hidden");topicButtons();renderQuestion()};
+el("logoutButton").onclick=()=>{student={name:"",class:""};score=0;answeredQuestionsMap={};clearCelebrations();el("studentName").value="";el("studentClass").value="";el("practiceView").classList.add("hidden");el("teacherView").classList.add("hidden");el("welcomeView").classList.remove("hidden");el("logoutButton").classList.add("hidden")};
+
+// Event listener for image upload preview
+el("stepUpload").onchange = (e) => {
+  const file = e.target.files[0];
+  const preview = el("stepPreview");
+  if(file) {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      preview.src = event.target.result;
+      preview.classList.remove("hidden");
+    };
+    reader.readAsDataURL(file);
+  } else {
+    preview.src = "";
+    preview.classList.add("hidden");
+  }
+};
+
+el("answerForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(answered) return;
+  
+  const x = topics[topicIndex].questions[questionIndex];
+  const a = el("answerInput").value;
+  const ok = x.answers.some(v => norm(v) === norm(a));
+  
+  // Read file data if present
+  let imageData = "";
+  const fileInput = el("stepUpload");
+  if(fileInput && fileInput.files.length > 0) {
+    const file = fileInput.files[0];
+    try {
+      imageData = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    } catch(err) {
+      console.warn("Failed to read image", err);
+    }
+  }
+
+  answeredQuestionsMap[`${topicIndex}_${questionIndex}`] = { answerGiven: a, isCorrect: ok, imageData: imageData };
+  await saveAttempt(ok, a, x, imageData);
+  
+  if(ok){
+    answered=true;
+    score+=marks(x.level);
+    el("answerInput").disabled=true;
+    if(fileInput) fileInput.disabled = true;
+    feedback("Excellent!",`Correct — ${marks(x.level)} mark${marks(x.level)>1?"s":""} earned.`,true);
+    updateScore();
+    playUpgradedClapSound();
+    launchPartyPopper();
+  } else {
+    feedback("Try again",x.help,false)
+  }
+};
+
+el("hintButton").onclick=()=>{const x=topics[topicIndex].questions[questionIndex];feedback("Petunjuk / Hint",x.help,true)};
+
+function launchPartyPopper() {
+  clearCelebrations();
+  const canvas = el("fwCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
+  const colors = ["#ffd34e", "#ff7967", "#176fcb", "#00a899", "#ff4e91", "#57d8c0", "#a855f7", "#3b82f6"];
+  
+  for (let i = 0; i < 70; i++) {
+    activeConfetti.push({
+      x: 0, y: canvas.height,
+      vx: 12 + Math.random() * 18, vy: -15 - Math.random() * 18,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360, rotationSpeed: -8 + Math.random() * 16,
+      width: 6 + Math.random() * 8, height: 10 + Math.random() * 10,
+      opacity: 1, decay: 0.007 + Math.random() * 0.008
+    });
+  }
+
+  for (let i = 0; i < 70; i++) {
+    activeConfetti.push({
+      x: canvas.width, y: canvas.height,
+      vx: -12 - Math.random() * 18, vy: -15 - Math.random() * 18,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360, rotationSpeed: -8 + Math.random() * 16,
+      width: 6 + Math.random() * 8, height: 10 + Math.random() * 10,
+      opacity: 1, decay: 0.007 + Math.random() * 0.008
+    });
+  }
+
+  function animate() {
+    if (activeConfetti.length === 0) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    for (let i = activeConfetti.length - 1; i >= 0; i--) {
+      const c = activeConfetti[i];
+      c.x += c.vx; c.y += c.vy; c.vy += 0.28; c.vx *= 0.97;
+      c.rotation += c.rotationSpeed; c.opacity -= c.decay;
+      
+      if (c.opacity <= 0 || c.y > canvas.height || c.x < 0 || c.x > canvas.width) {
+        activeConfetti.splice(i, 1);
+        continue;
+      }
+      
+      ctx.save();
+      ctx.globalAlpha = c.opacity;
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rotation * Math.PI / 180);
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.width/2, -c.height/2, c.width, c.height);
+      ctx.restore();
+    }
+    
+    partyPopperAnimationId = requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+function playUpgradedClapSound() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+    const now = ctx.currentTime;
+    
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25];
+    notes.forEach((freq, index) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      
+      osc.type = index % 2 === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.15);
+      osc.frequency.linearRampToValueAtTime(freq * 1.1, now + 0.4);
+      
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.15, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+      
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.6);
+    });
+
+    const clapCount = 15;
+    for (let i = 0; i < clapCount; i++) {
+      const startTime = now + (i * 0.04) + (Math.random() * 0.03);
+      const duration = 0.22;
+      
+      const bufferSize = ctx.sampleRate * duration;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let j = 0; j < bufferSize; j++) {
+        data[j] = Math.random() * 2 - 1;
+      }
+      
+      const noiseNode = ctx.createBufferSource();
+      noiseNode.buffer = buffer;
+      
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1000 + (Math.random() * 500), startTime);
+      filter.Q.setValueAtTime(3.0, startTime);
+      
+      const gainNode = ctx.createGain();
+      gainNode.gain.setValueAtTime(0.001, startTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.2, startTime + 0.015);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      
+      noiseNode.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(ctx.destination);
+      
+      noiseNode.start(startTime);
+      noiseNode.stop(startTime + duration);
+    }
+  } catch (e) {
+    console.warn("Audio feedback failed", e);
+  }
+}
+
+el("prevButton").onclick=()=>{questionIndex=(questionIndex-1+10)%10;clearCelebrations();renderQuestion()};
+el("skipButton").onclick=()=>{questionIndex=(questionIndex+1)%10;clearCelebrations();renderQuestion()};
+
+function renderRecords(data){
+  records=data;
+  el("attemptCount").textContent=data.length;
+  el("correctCount").textContent=data.filter(x=>x.is_correct).length;
+  el("totalMarks").textContent=data.reduce((s,x)=>s+Number(x.marks_earned||0),0);
+  el("emptyAttempts").classList.toggle("hidden",data.length>0);
+
+  const studentsMap = {};
+  data.forEach(r => {
+    const key = `${r.student_name.trim().toLowerCase()}||${r.student_class.trim().toLowerCase()}`;
+    if (!studentsMap[key]) {
+      studentsMap[key] = {
+        name: r.student_name, class: r.student_class,
+        attemptsCount: 0, correctCount: 0, records: []
+      };
+    }
+    studentsMap[key].attemptsCount++;
+    if (r.is_correct) studentsMap[key].correctCount++;
+    studentsMap[key].records.push(r);
+  });
+
+  const studentsList = Object.values(studentsMap);
+
+  el("attemptList").innerHTML = studentsList.map(st => {
+    const latestRecord = st.records[st.records.length - 1];
+    const latestBackendId = latestRecord ? latestRecord.__backendId : "";
+    return `
+      <tr class="border-t border-slate-100 hover:bg-slate-50 transition">
+        <td class="p-4 font-bold text-slate-800">${safe(st.name)}</td>
+        <td class="p-4 text-sm text-slate-500 font-medium">${safe(st.class)}</td>
+        <td class="p-4 text-sm text-center text-slate-700 font-semibold">${st.attemptsCount}</td>
+        <td class="p-4 text-sm text-center text-emerald-600 font-bold">${st.correctCount} / ${st.attemptsCount}</td>
+        <td class="p-4 text-center">
+          <div class="flex items-center justify-center gap-2">
+            <button type="button" class="text-blue-600 hover:text-blue-800 p-2 rounded-full bg-blue-50 hover:bg-blue-100 transition inline-flex items-center justify-center" onclick="viewAttemptDetails('${latestBackendId}')" title="Lihat Jawapan / Progress">
+              <i data-lucide="eye" style="width:16px;height:16px;"></i>
+            </button>
+            <button type="button" class="text-rose-600 hover:text-rose-800 p-2 rounded-full bg-rose-50 hover:bg-rose-100 transition inline-flex items-center justify-center" onclick="deleteAttempt('${latestBackendId}')" title="Padam Rekod">
+              <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+  lucide.createIcons();
+}
+
+window.deleteAttempt = async function(backendId) {
+  const r = records.find(x => x.__backendId === backendId);
+  if (!r) return;
+  
+  const confirmContainer = document.createElement("div");
+  confirmContainer.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4";
+  confirmContainer.innerHTML = `
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+      <h4 class="font-bold text-lg text-slate-800">Sahkan Padam</h4>
+      <p class="text-sm text-slate-600">Padam rekod cubaan terkini untuk murid <strong>${safe(r.student_name)}</strong>?</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelDelBtn" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-sm font-bold transition">Batal</button>
+        <button id="confirmDelBtn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-bold transition">Padam</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(confirmContainer);
+  
+  return new Promise((resolve) => {
+    document.getElementById("cancelDelBtn").onclick = () => {
+      confirmContainer.remove();
+      resolve(false);
+    };
+    document.getElementById("confirmDelBtn").onclick = async () => {
+      confirmContainer.remove();
+      try {
+        const res = await window.dataSdk.delete(r);
+        if (!res.isOk) throw new Error("Delete failed");
+      } catch (e) {
+        const alertDiv = document.createElement("div");
+        alertDiv.className = "fixed top-4 right-4 z-50 bg-rose-100 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl shadow-lg font-bold text-sm flex items-center gap-2";
+        alertDiv.innerHTML = `<i data-lucide="alert-circle" class="w-5 h-5"></i> Gagal memadam rekod.`;
+        document.body.appendChild(alertDiv);
+        setTimeout(() => alertDiv.remove(), 3000);
+      }
+      resolve(true);
+    };
+  });
+};
+
+window.viewAttemptDetails = function(backendId) {
+  const r = records.find(x => x.__backendId === backendId);
+  if (!r) return;
+  const topic = topics[r.topic_index];
+  const question = topic?.questions[r.question_index];
+  
+  el("modalStudentName").textContent = r.student_name;
+  el("modalStudentClass").textContent = r.student_class;
+  el("modalTopicName").textContent = topic ? topic.name : "Tiada maklumat";
+  el("modalQuestionText").textContent = question ? question.text : "Tiada maklumat";
+  el("modalAnswerGiven").textContent = r.answer_given || "-";
+  
+  const correctAns = question ? question.answers[0] : "-";
+  
+  const badge = el("modalResultBadge");
+  badge.textContent = r.is_correct ? "Betul" : "Cuba Lagi";
+  badge.className = r.is_correct ? "text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full text-sm inline-block" : "text-rose-700 bg-rose-100 px-3 py-1 rounded-full text-sm inline-block";
+  
+  const imgEl = el("modalStepImage");
+  const noImgEl = el("modalNoImage");
+  
+  if (r.image_data) {
+    imgEl.src = r.image_data;
+    imgEl.classList.remove("hidden");
+    noImgEl.classList.add("hidden");
+  } else {
+    imgEl.src = "";
+    imgEl.classList.add("hidden");
+    noImgEl.classList.remove("hidden");
+  }
+
+  el("modalMarksEarned").textContent = `${r.marks_earned || 0} markah (Jawapan Betul: ${correctAns})`;
+  
+  const m = el("pupilDetailModal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+
+el("closePupilModal").onclick=()=>{
+  const m = el("pupilDetailModal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+};
+
+const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+function renderBank(){el("questionBank").innerHTML=topics.map((t,i)=>`<div class="rounded-xl bg-sky-50 p-4"><strong>${i+1}. ${t.name}</strong><p class="mt-2 text-xs text-slate-600">${t.questions.map((x,n)=>`${n+1}. ${x.text} <span class="text-blue-700 font-bold">[Skema: ${x.answers[0]}]</span>`).join("<br>")}</p></div>`).join("")}
+
+el("teacherToggle").onclick=()=>{el("teacherModal").classList.remove("hidden");el("teacherModal").classList.add("flex");el("teacherCode").focus()};
+el("teacherCancel").onclick=()=>{el("teacherModal").classList.add("hidden");el("teacherModal").classList.remove("flex")};
+el("teacherForm").onsubmit=e=>{e.preventDefault();if(el("teacherCode").value.trim().toUpperCase()!=="MATHS6"){el("teacherError").textContent="Access code not recognised.";el("teacherError").classList.remove("hidden");return}el("teacherModal").classList.add("hidden");el("teacherModal").classList.remove("flex");el("welcomeView").classList.add("hidden");el("practiceView").classList.add("hidden");el("teacherView").classList.remove("hidden");renderBank()};
+el("returnPractice").onclick=()=>{el("teacherView").classList.add("hidden");(student.name?el("practiceView"):el("welcomeView")).classList.remove("hidden")};
+el("printButton").onclick=()=>window.print();
+
+document.addEventListener("DOMContentLoaded", async () => {
+  lucide.createIcons();
+  
+  try {
+    const result = await window.dataSdk.init({ onDataChanged: renderRecords });
+    const statusText = result && result.isOk ? "Live records" : "Records unavailable";
+    const statusEl = el("dataStatus");
+    if(statusEl) statusEl.textContent = statusText;
+  } catch (error) {
+    console.warn("SDK Initialization failed gracefully:", error);
+    const statusEl = el("dataStatus");
+    if(statusEl) statusEl.textContent = "Offline Mode";
+  }
+});
+  </script>
+ 
+</body>
+</html>
